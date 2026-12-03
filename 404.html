@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Page Not Found</title>
+    <meta name="description" content="The page you're looking for could not be found.">
+    <link rel="canonical" href="https://example.com/404">
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <script defer data-domain="example.com" src="https://plausible.io/js/script.js"></script>
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#050a14] text-slate-200 overflow-x-hidden min-h-dvh flex items-center justify-center px-6">
+    <main class="w-full max-w-xl text-center">
+        <p class="font-mono text-sm text-emerald-400 tracking-[0.2em] uppercase mb-5">Error</p>
+        <h1 class="font-sans text-[clamp(72px,18vw,180px)] font-bold leading-none mb-4">
+            <span class="text-emerald-400">404</span>
+        </h1>
+        <p class="font-sans text-[clamp(18px,3vw,26px)] text-slate-200 mb-10">This page doesn't exist.</p>
+        <a href="/" class="inline-flex items-center gap-2 font-mono text-base text-white no-underline px-5 py-3 border border-white/30 rounded-lg hover:border-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/5 hover:-translate-y-0.5 transition-all duration-200">
+            Back home
+        </a>
+    </main>
+</body>
+</html>

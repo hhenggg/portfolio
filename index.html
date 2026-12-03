@@ -1,17 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chhim Heng Heng — Software Engineer Portfolio</title>
-    <meta name="description" content="Portfolio of Chhim Heng Heng — Computer Science student and full-stack developer specializing in PHP, Laravel, Flutter, and AI/ML integration.">
-    <meta property="og:title" content="Chhim Heng Heng — Software Engineer Portfolio">
-    <meta property="og:description" content="Computer Science student and full-stack developer. Explore my projects, skills, and background.">
+    <title>Chhim Heng Heng — Backend Engineer</title>
+    <meta name="description" content="Portfolio of Chhim Heng Heng — backend engineer and Computer Science student in Phnom Penh, building Go services, production infrastructure and AI-powered systems.">
+    <meta property="og:title" content="Chhim Heng Heng — Backend Engineer">
+    <meta property="og:description" content="Backend engineer and Computer Science student. Go services, production infrastructure, monitoring and AI.">
+    <meta property="og:url" content="https://example.com/">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Heng Chhim Portfolio">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Chhim Heng Heng — Backend Engineer">
+    <meta name="twitter:description" content="Backend engineer and Computer Science student. Go services, production infrastructure, monitoring and AI.">
     <meta name="theme-color" content="#050a14">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨</text></svg>">
+    <link rel="canonical" href="https://example.com/">
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <script defer data-domain="example.com" src="https://plausible.io/js/script.js"></script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Heng Chhim",
+            "jobTitle": "Backend Engineer",
+            "url": "https://example.com/",
+            "sameAs": [
+                "https://www.linkedin.com/in/heng-h-chhim-6528b2255/"
+            ]
+        }
+    </script>
 
-    <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -26,10 +44,8 @@
         }
     </script>
 
-    <!-- Custom CSS  -->
     <link rel="stylesheet" href="css/styles.css">
 
-    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
@@ -37,324 +53,175 @@
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- ─── Fixed Navigation ─────────────────────────────────────────── -->
-
-<nav class="nav-fixed fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-3 sm:py-5 flex items-center justify-center transition-all duration-300" aria-label="Main navigation">
-    <!-- Mobile hamburger -->
-    <button id="nav-toggle" class="md:hidden fixed right-4 top-3 p-2 text-white border-none bg-transparent cursor-pointer z-[200]" aria-label="Toggle menu" aria-expanded="false">
+<nav class="nav-fixed fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-center transition-all duration-300" aria-label="Main navigation">
+    <button id="nav-toggle" class="md:hidden fixed right-4 top-3 p-2 text-white border-none bg-black/30 backdrop-blur rounded-md cursor-pointer z-[200]" aria-label="Toggle menu" aria-expanded="false">
         <svg class="hamburger-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg class="close-icon w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
-    <!-- Desktop nav -->
-    <ul class="hidden md:flex gap-2 lg:gap-4 list-none m-0 p-0">
-        <li><button class="nav-link font-mono text-base lg:text-lg text-white hover:text-emerald-400 hover:bg-white/5 px-3 lg:px-5 py-2 lg:py-3 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent active" data-section="hero">Home</button></li>
-        <li><button class="nav-link font-mono text-base lg:text-lg text-white hover:text-emerald-400 hover:bg-white/5 px-3 lg:px-5 py-2 lg:py-3 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="about">About</button></li>
-        <li><button class="nav-link font-mono text-base lg:text-lg text-white hover:text-emerald-400 hover:bg-white/5 px-3 lg:px-5 py-2 lg:py-3 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="skills">Skills</button></li>
-        <li><button class="nav-link font-mono text-base lg:text-lg text-white hover:text-emerald-400 hover:bg-white/5 px-3 lg:px-5 py-2 lg:py-3 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="projects">Projects</button></li>
-        <li><button class="nav-link font-mono text-base lg:text-lg text-white hover:text-emerald-400 hover:bg-white/5 px-3 lg:px-5 py-2 lg:py-3 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="education">Education</button></li>
+    <ul class="hidden md:flex gap-1 lg:gap-2 list-none m-0 p-0">
+        <li><button class="nav-link font-mono text-sm text-slate-300 hover:text-white hover:bg-white/5 px-3 lg:px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent active" data-section="hero">Home</button></li>
+        <li><button class="nav-link font-mono text-sm text-slate-300 hover:text-white hover:bg-white/5 px-3 lg:px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="about">About</button></li>
+        <li><button class="nav-link font-mono text-sm text-slate-300 hover:text-white hover:bg-white/5 px-3 lg:px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="experience">Experience</button></li>
+        <li><button class="nav-link font-mono text-sm text-slate-300 hover:text-white hover:bg-white/5 px-3 lg:px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="skills">Skills</button></li>
+        <li><button class="nav-link font-mono text-sm text-slate-300 hover:text-white hover:bg-white/5 px-3 lg:px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="projects">Projects</button></li>
+        <li><button class="nav-link font-mono text-sm text-slate-300 hover:text-white hover:bg-white/5 px-3 lg:px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="education">Education</button></li>
+        <li><button class="nav-link font-mono text-sm text-slate-300 hover:text-white hover:bg-white/5 px-3 lg:px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="contact">Contact</button></li>
     </ul>
-    <!-- Mobile nav menu -->
-    <ul id="nav-mobile" class="md:hidden hidden fixed inset-0 bg-[#050a14]/95 backdrop-blur-lg flex-col items-center justify-center gap-2 list-none m-0 p-0 z-[100]">
-        <li><button class="nav-link font-mono text-xl text-white hover:text-emerald-400 px-6 py-4 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent active" data-section="hero">Home</button></li>
-        <li><button class="nav-link font-mono text-xl text-white hover:text-emerald-400 px-6 py-4 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="about">About</button></li>
-        <li><button class="nav-link font-mono text-xl text-white hover:text-emerald-400 px-6 py-4 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="skills">Skills</button></li>
-        <li><button class="nav-link font-mono text-xl text-white hover:text-emerald-400 px-6 py-4 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="projects">Projects</button></li>
-        <li><button class="nav-link font-mono text-xl text-white hover:text-emerald-400 px-6 py-4 rounded-md transition-all duration-200 cursor-pointer border-none bg-transparent" data-section="education">Education</button></li>
+    <ul id="nav-mobile" class="md:hidden hidden fixed inset-0 bg-[#050a14]/95 backdrop-blur-lg flex-col items-center justify-center gap-1 list-none m-0 p-0 z-[100]">
+        <li><button class="nav-link font-mono text-lg text-slate-200 hover:text-white px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent active" data-section="hero">Home</button></li>
+        <li><button class="nav-link font-mono text-lg text-slate-200 hover:text-white px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="about">About</button></li>
+        <li><button class="nav-link font-mono text-lg text-slate-200 hover:text-white px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="experience">Experience</button></li>
+        <li><button class="nav-link font-mono text-lg text-slate-200 hover:text-white px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="skills">Skills</button></li>
+        <li><button class="nav-link font-mono text-lg text-slate-200 hover:text-white px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="projects">Projects</button></li>
+        <li><button class="nav-link font-mono text-lg text-slate-200 hover:text-white px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="education">Education</button></li>
+        <li><button class="nav-link font-mono text-lg text-slate-200 hover:text-white px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer border-none bg-transparent" data-section="contact">Contact</button></li>
     </ul>
 </nav>
 
 <main id="main-content">
+    <section id="hero" aria-labelledby="hero-heading" class="min-h-dvh w-full flex items-center justify-center relative px-6 md:px-12 lg:px-16 py-24 overflow-hidden">
+        <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-    <!-- ─── Hero ─────────────────────────────────────────────────── -->
-
-    <section id="hero" class="min-h-dvh w-full flex items-center justify-center relative px-6 md:px-12 lg:px-16 py-20 bg-black overflow-hidden">
-        <!-- Background video — mobile gets 1080p, desktop gets 4K -->
-        <video id="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none">
-            <source src="videos/background.mp4" type="video/mp4">
-        </video>
-        <script>
-            (function() {
-                var v = document.getElementById('hero-video');
-                if (v && window.innerWidth <= 768) {
-                    v.querySelector('source').src = 'videos/background_mobile.mp4';
-                    v.load();
-                }
-            })();
-        </script>
-        <!-- Black fade overlay — animated in when video ends -->
-        <div id="hero-black-overlay" class="absolute inset-0 bg-black pointer-events-none" style="opacity:0;z-index:1"></div>
-
-        <div class="relative w-full max-w-5xl mx-auto hero-content" style="z-index:2">
-            <p class="hero-greeting font-mono text-base text-emerald-400 tracking-widest uppercase mb-5 flex items-center gap-3" style="opacity:0">
-                <span class="block w-8 h-px bg-emerald-400"></span>
+        <div class="hero-content relative w-full max-w-4xl mx-auto text-center">
+            <p class="hero-greeting font-mono text-sm text-emerald-400 tracking-[0.2em] uppercase mb-6 inline-flex items-center gap-3" style="opacity:0">
+                <span class="block w-8 h-px bg-emerald-400/70" aria-hidden="true"></span>
                 Hi, my name is
+                <span class="block w-8 h-px bg-emerald-400/70" aria-hidden="true"></span>
             </p>
-            <!-- Corner-bracket name reveal -->
-            <div class="name-bracket-wrap relative block w-full mb-4">
-                <div class="bracket-corner bracket-tl absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-emerald-400" style="opacity:0"></div>
-                <div class="bracket-corner bracket-tr absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-emerald-400" style="opacity:0"></div>
-                <div class="bracket-corner bracket-bl absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-emerald-400" style="opacity:0"></div>
-                <div class="bracket-corner bracket-br absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-emerald-400" style="opacity:0"></div>
-                <h1 class="hero-name font-sans text-[clamp(32px,8vw,100px)] font-bold leading-[1.05] tracking-tight px-4 sm:px-8 py-2 text-center">
-                    <span class="line" style="opacity:0"> <span class="gradient-text">Heng </span> <span class="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent font-bold">Heng</span><span class="text-white"> Chhim</span></span>
-                </h1>
-            </div>
-            <p class="hero-subtitle text-[clamp(16px,2vw,22px)] font-light text-white w-full text-center leading-relaxed mb-10" style="opacity:0">
-                Junior Computer Science student who builds full-stack applications and explores the edge of AI/ML turning ideas into software that works.
+            <h1 id="hero-heading" class="hero-name font-sans text-[clamp(40px,8vw,92px)] font-bold leading-[1.05] tracking-tight text-slate-50 mb-5" style="opacity:0">
+                Heng Heng Chhim
+            </h1>
+            <p class="hero-role font-mono text-[clamp(14px,1.6vw,18px)] text-slate-400 mb-8" style="opacity:0">
+                <span class="block sm:inline">Backend Engineer</span><span class="hidden sm:inline text-slate-600 px-3" aria-hidden="true">/</span><span class="block sm:inline">Computer Science Student</span>
+            </p>
+            <p class="hero-subtitle text-[clamp(16px,1.9vw,20px)] font-light text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10" style="opacity:0">
+                I build and run backend systems in Go — authentication, media pipelines, recommendation feeds, and the production infrastructure, monitoring and load testing behind them.
             </p>
             <div class="flex flex-wrap gap-3 justify-center">
-                <a href="mailto:henghengc07@gmail.com" class="hero-link inline-flex items-center gap-2 font-mono text-base text-white no-underline px-5 py-3 border border-white/30 rounded-lg hover:border-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/5 hover:-translate-y-0.5 transition-all duration-200" style="opacity:0">
+                <a href="#experience" class="hero-link inline-flex items-center gap-2 font-mono text-sm font-medium text-slate-950 bg-emerald-400 no-underline px-5 py-3 rounded-lg hover:bg-emerald-300 transition-colors duration-200" style="opacity:0">
+                    View experience
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                </a>
+                <a href="mailto:henghengc07@gmail.com" class="hero-link inline-flex items-center gap-2 font-mono text-sm text-slate-200 no-underline px-5 py-3 border border-slate-700 rounded-lg hover:border-slate-500 hover:text-white transition-colors duration-200" style="opacity:0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     Email
                 </a>
-                <a href="https://www.linkedin.com/in/heng-h-chhim-6528b2255/" target="_blank" rel="noopener noreferrer" class="hero-link inline-flex items-center gap-2 font-mono text-base text-white no-underline px-5 py-3 border border-white/30 rounded-lg hover:border-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/5 hover:-translate-y-0.5 transition-all duration-200" style="opacity:0">
+                <a href="https://www.linkedin.com/in/heng-h-chhim-6528b2255/" target="_blank" rel="noopener noreferrer" class="hero-link inline-flex items-center gap-2 font-mono text-sm text-slate-200 no-underline px-5 py-3 border border-slate-700 rounded-lg hover:border-slate-500 hover:text-white transition-colors duration-200" style="opacity:0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                     LinkedIn
                 </a>
             </div>
+            <p class="hero-now mt-8 font-mono text-xs text-slate-500" style="opacity:0">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2 align-middle" aria-hidden="true"></span>
+                Phnom Penh, Cambodia · Growing in backend, infrastructure &amp; AI engineering
+            </p>
         </div>
-        <div class="scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600" aria-hidden="true" style="z-index:2">
+        <div class="scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600" aria-hidden="true" style="opacity:0">
             <span class="font-mono text-[11px] tracking-widest">SCROLL</span>
             <div class="scroll-line w-px h-10 bg-gradient-to-b from-slate-600 to-transparent"></div>
         </div>
     </section>
 
-    <!-- ─── About ────────────────────────────────────────────────── -->
-
-    <section id="about" class="min-h-dvh w-full flex items-center justify-center px-6 md:px-12 lg:px-16 py-20 bg-[#060c18] relative overflow-hidden">
-        <video autoplay loop muted playsinline webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none">
-            <source src="videos/background2.mp4" type="video/mp4">
-        </video>
-        <div class="absolute inset-0 bg-[#060c18]/60 pointer-events-none"></div>
-        <div class="relative w-full max-w-5xl mx-auto">
-            <p class="section-label font-mono text-sm font-medium text-cyan-400 tracking-[0.15em] uppercase mb-3 flex items-center gap-3 reveal">01 — About</p>
-            <h2 class="font-sans text-[clamp(28px,5vw,44px)] font-bold text-slate-100 tracking-tight leading-tight mb-12 reveal">A bit about<br>who I am.</h2>
-            <div class="text-[clamp(18px,2.2vw,22px)] font-light text-slate-300 leading-[1.8] max-w-2xl reveal">
-                <p class="mb-6">
-                    I'm a Computer Science student at <strong class="text-slate-100 font-medium">Paragon International University</strong> in Phnom Penh, focused on the intersection of <span class="text-cyan-400">Full-Stack Engineering</span> and <span class="text-cyan-400">Artificial Intelligence</span>.
-                </p>
-                <p class="mb-6">
-                    I build data-driven applications with PHP and Laravel, deploy production environments with Nginx and PM2, and lately I've been diving into Flutter for cross-platform mobile development.
-                </p>
-                <p>
-                    My current focus is expanding into <span class="text-cyan-400">AI/ML integration</span> — building and deploying intelligent systems that solve real-world problems through scalable, well-architected software.
-                </p>
+    <section id="about" aria-labelledby="about-heading" class="section section-alt">
+        <div class="w-full max-w-5xl mx-auto">
+            <p class="section-label reveal">01 — About</p>
+            <h2 id="about-heading" class="section-heading reveal">A bit about who I am.</h2>
+            <div class="text-[clamp(17px,2vw,20px)] font-light text-slate-300 leading-[1.8] max-w-3xl reveal">
+                <p class="mb-6">I'm a Computer Science student at <strong class="text-slate-100 font-medium">Paragon International University</strong> in Phnom Penh, and a backend engineer focused on <span class="text-emerald-400">Go services</span>, <span class="text-emerald-400">production infrastructure</span> and <span class="text-emerald-400">AI</span>.</p>
+                <p class="mb-6">Most recently I built and ran the Go services behind <strong class="text-slate-100 font-medium">Kaifinn</strong>, a social media startup — authentication, media processing, a recommendation feed, and the three-server production system they run on, kept healthy with monitoring and load testing.</p>
+                <p>I've also built full-stack projects with Laravel, Spring Boot, Nuxt and Flutter, and I'm looking to keep growing in backend, infrastructure and AI engineering.</p>
             </div>
         </div>
     </section>
 
-    <!--─── Skills ───────────────────────────────────────────────── -->
-
-    <section id="skills" class="min-h-dvh w-full flex items-center justify-center px-6 md:px-12 lg:px-16 py-20 bg-[#0a0b12]">
+    <section id="experience" aria-labelledby="experience-heading" class="section">
         <div class="w-full max-w-5xl mx-auto">
-            <p class="section-label font-mono text-sm font-medium text-amber-400 tracking-[0.15em] uppercase mb-3 flex items-center gap-3 reveal">02 — Skills</p>
-            <h2 class="font-sans text-[clamp(24px,6vw,50px)] font-bold text-slate-100 tracking-tight leading-tight mb-12 reveal">Technologies I work with.</h2>
-            <div class="skills-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-
-                <div class="skill-card p-7 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-orange-500 hover:-translate-y-0.5 transition-all duration-300">
-                    <h3 class="skill-card-title font-mono text-base font-semibold text-orange-400 mb-4 flex items-center justify-center gap-2">Programming Languages</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span data-tooltip="Systems & competitive programming" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-orange-400 hover:border-orange-500 transition-colors duration-200">C++</span>
-                        <span data-tooltip="Object-oriented, cross-platform" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-orange-400 hover:border-orange-500 transition-colors duration-200">Java</span>
-                        <span data-tooltip="Server-side scripting language" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-orange-400 hover:border-orange-500 transition-colors duration-200">PHP</span>
-                        <span data-tooltip="Web interactivity & logic" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-orange-400 hover:border-orange-500 transition-colors duration-200">JavaScript</span>
-                        <span data-tooltip="Language powering Flutter apps" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-orange-400 hover:border-orange-500 transition-colors duration-200">Dart</span>
-                    </div>
-                </div>
-
-                <div class="skill-card p-7 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-blue-500 hover:-translate-y-0.5 transition-all duration-300">
-                    <h3 class="skill-card-title font-mono text-base font-semibold text-blue-400 mb-4 flex items-center justify-center gap-2">Web Development</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span data-tooltip="PHP MVC web framework" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-blue-400 hover:border-blue-500 transition-colors duration-200">Laravel</span>
-                        <span data-tooltip="Vue-based SSR/SSG framework" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-blue-400 hover:border-blue-500 transition-colors duration-200">Nuxt.js</span>
-                        <span data-tooltip="Utility-first CSS framework" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-blue-400 hover:border-blue-500 transition-colors duration-200">Tailwind CSS</span>
-                        <span data-tooltip="Web structure & styling" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-blue-400 hover:border-blue-500 transition-colors duration-200">HTML/CSS</span>
-                        <span data-tooltip="CSS component library" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-blue-400 hover:border-blue-500 transition-colors duration-200">Bootstrap 5</span>
-                    </div>
-                </div>
-
-                <div class="skill-card p-7 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-cyan-500 hover:-translate-y-0.5 transition-all duration-300">
-                    <h3 class="skill-card-title font-mono text-base font-semibold text-cyan-400 mb-4 flex items-center justify-center gap-2">Mobile Development</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span data-tooltip="Cross-platform mobile UI toolkit" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-cyan-400 hover:border-cyan-500 transition-colors duration-200">Flutter</span>
-                        <span data-tooltip="Language powering Flutter apps" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-cyan-400 hover:border-cyan-500 transition-colors duration-200">Dart</span>
-                    </div>
-                </div>
-
-                <div class="skill-card p-7 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-green-500 hover:-translate-y-0.5 transition-all duration-300">
-                    <h3 class="skill-card-title font-mono text-base font-semibold text-green-400 mb-4 flex items-center justify-center gap-2">Backend & Runtime</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span data-tooltip="JavaScript runtime for the server" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-green-400 hover:border-green-500 transition-colors duration-200">Node.js</span>
-                        <span data-tooltip="Minimal Node.js web framework" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-green-400 hover:border-green-500 transition-colors duration-200">Express.js</span>
-                        <span data-tooltip="HTTP-based API architecture" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-green-400 hover:border-green-500 transition-colors duration-200">REST API</span>
-                    </div>
-                </div>
-
-                <div class="skill-card p-7 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-purple-500 hover:-translate-y-0.5 transition-all duration-300">
-                    <h3 class="skill-card-title font-mono text-base font-semibold text-purple-400 mb-4 flex items-center justify-center gap-2">Cloud & DevOps</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span data-tooltip="Cloud VPS hosting provider" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-purple-400 hover:border-purple-500 transition-colors duration-200">Digital Ocean</span>
-                        <span data-tooltip="Web server & reverse proxy" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-purple-400 hover:border-purple-500 transition-colors duration-200">Nginx</span>
-                        <span data-tooltip="Node.js process manager" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-purple-400 hover:border-purple-500 transition-colors duration-200">PM2</span>
-                        <span data-tooltip="Server operating system" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-purple-400 hover:border-purple-500 transition-colors duration-200">Linux</span>
-                        <span data-tooltip="Secure remote server access" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-purple-400 hover:border-purple-500 transition-colors duration-200">SSH</span>
-                    </div>
-                </div>
-
-                <div class="skill-card p-7 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-slate-400 hover:-translate-y-0.5 transition-all duration-300">
-                    <h3 class="skill-card-title font-mono text-base font-semibold text-slate-300 mb-4 flex items-center justify-center gap-2">Tools</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span data-tooltip="Version control & collaboration" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-slate-300 hover:border-slate-400 transition-colors duration-200">Git/GitHub</span>
-                        <span data-tooltip="Lightweight code editor" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-slate-300 hover:border-slate-400 transition-colors duration-200">VS Code</span>
-                        <span data-tooltip="IDE built for PHP & Laravel" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-slate-300 hover:border-slate-400 transition-colors duration-200">PhpStorm</span>
-                        <span data-tooltip="IDE for JVM languages" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-slate-300 hover:border-slate-400 transition-colors duration-200">IntelliJ</span>
-                        <span data-tooltip="API design & testing client" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-slate-300 hover:border-slate-400 transition-colors duration-200">Insomnia</span>
-                        <span data-tooltip="API design & testing client" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-slate-300 hover:border-slate-400 transition-colors duration-200">Postman</span>
-                    </div>
-                </div>
-
-                <div class="skill-card p-7 rounded-2xl bg-slate-900/40 border border-slate-800/50 hover:border-yellow-500 hover:-translate-y-0.5 transition-all duration-300">
-                    <h3 class="skill-card-title font-mono text-base font-semibold text-yellow-400 mb-4 flex items-center justify-center gap-2">Database</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span data-tooltip="Popular relational database" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-yellow-400 hover:border-yellow-500 transition-colors duration-200">MySQL</span>
-                        <span data-tooltip="Advanced open-source SQL database" class="font-mono text-sm px-3.5 py-1.5 rounded-md text-slate-400 bg-slate-800/40 border border-slate-700/30 hover:text-yellow-400 hover:border-yellow-500 transition-colors duration-200">PostgreSQL</span>
-                    </div>
-                </div>
-
-            </div>
+            <p class="section-label reveal">02 — Experience</p>
+            <h2 id="experience-heading" class="section-heading reveal">Where I've worked.</h2>
+            <div id="experience-list" class="flex flex-col gap-6"></div>
         </div>
     </section>
 
-    <!--─── Projects ─────────────────────────────────────────────── -->
-
-    <section id="projects" class="min-h-dvh w-full flex items-center justify-center px-6 md:px-12 lg:px-16 py-10 bg-[#080713]">
+    <section id="skills" aria-labelledby="skills-heading" class="section section-alt">
         <div class="w-full max-w-5xl mx-auto">
-            <p class="section-label font-mono text-sm font-medium text-violet-400 tracking-[0.15em] uppercase mb-2 flex items-center gap-3 reveal">03 — Projects</p>
-            <h2 class="font-sans text-[clamp(24px,4vw,36px)] font-bold text-slate-100 tracking-tight leading-tight mb-6 reveal">Things I've built.</h2>
-
-            <div class="grid md:grid-cols-2 gap-4">
-                <!-- Project 01 -->
-                <div class="project-card p-5 sm:p-6 rounded-2xl bg-slate-900/30 border border-slate-800/40 hover:border-violet-500/10 hover:-translate-y-0.5 transition-all duration-300">
-                    <p class="font-mono text-xs text-slate-600 mb-2">01</p>
-                    <h3 class="font-sans text-lg font-semibold text-slate-100 mb-1 leading-snug">Peer to Peer Lending Marketplace Platform</h3>
-                    <p class="font-mono text-sm text-violet-400 mb-0.5">Full Stack Developer</p>
-                    <p class="text-sm text-slate-500 mb-3">Team Project — Paragon International University</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">Laravel</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">Nuxt.js</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">MySQL</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">Tailwind CSS</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">GitHub</span>
-                    </div>
-                    <ul class="list-none m-0 p-0">
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Developed backend and admin dashboard using Laravel and Nuxt.js</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Implemented user management: approving, rejecting, and managing accounts</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Built loan request management with approval/rejection workflows</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Designed data visualization dashboards with charts and statistics</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Utilized RESTful APIs for backend-frontend data flow</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Collaborated with frontend developers for system reliability</span></li>
-                    </ul>
-                    <div class="mt-4 pt-3 border-t border-slate-800/30">
-                        <a href="https://p2p-lending-marketplace.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-xs text-violet-400 hover:text-violet-300 transition-colors duration-200 group">
-                            <span>View Live</span>
-                            <svg class="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Project 02 -->
-                <div class="project-card p-5 sm:p-6 rounded-2xl bg-slate-900/30 border border-slate-800/40 hover:border-violet-500/10 hover:-translate-y-0.5 transition-all duration-300">
-                    <p class="font-mono text-xs text-slate-600 mb-2">02</p>
-                    <h3 class="font-sans text-lg font-semibold text-slate-100 mb-1 leading-snug">Product Management Mobile App</h3>
-                    <p class="font-mono text-sm text-violet-400 mb-0.5">Full-Stack Developer</p>
-                    <p class="text-sm text-slate-500 mb-3">Team Project — Paragon International University</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">Flutter</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">Dart</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">Node.js</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">Express.js</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">PostgreSQL</span>
-                        <span class="tech-tag font-mono text-[11px] font-medium px-2.5 py-1 rounded-full text-sky-300 bg-sky-500/8 border border-sky-500/10">REST API</span>
-                    </div>
-                    <ul class="list-none m-0 p-0">
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Built cross-platform mobile app with Flutter and Node.js/Express REST API</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Implemented 5 RESTful endpoints with PostgreSQL and connection pooling</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Developed category filtering with bottom sheet UI and detail views</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Implemented auth flow with form validation and singleton AuthService</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 border-b border-slate-800/30 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Created dashboard with real-time product statistics and inventory value</span></li>
-                        <li class="project-bullet flex items-start gap-2.5 py-1.5 text-sm text-slate-400 leading-relaxed"><span class="text-violet-400 font-mono font-semibold shrink-0 mt-0.5">—</span><span>Built tab navigation, loading states, error handling, and smooth animations</span></li>
-                    </ul>
-                </div>
-            </div>
-
+            <p class="section-label reveal">03 — Skills</p>
+            <h2 id="skills-heading" class="section-heading reveal">Technologies I work with.</h2>
+            <div id="skills-grid" class="skills-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
     </section>
 
-    <!--─── Education ────────────────────────────────────────────── -->
-
-    <section id="education" class="min-h-dvh w-full flex items-center justify-center px-6 md:px-12 lg:px-16 py-20 bg-[#0a0610]">
+    <section id="projects" aria-labelledby="projects-heading" class="section">
         <div class="w-full max-w-5xl mx-auto">
-            <p class="section-label font-mono text-sm font-medium text-rose-400 tracking-[0.15em] uppercase mb-3 flex items-center gap-3 reveal">04 — Education</p>
-            <h2 class="font-sans text-[clamp(28px,5vw,44px)] font-bold text-slate-100 tracking-tight leading-tight mb-12 reveal">Where I've<br>studied.</h2>
+            <p class="section-label reveal">04 — Projects</p>
+            <h2 id="projects-heading" class="section-heading reveal">Things I've built.</h2>
+            <div id="projects-list" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-heading" class="section section-alt">
+        <div class="w-full max-w-5xl mx-auto">
+            <p class="section-label reveal">05 — Education</p>
+            <h2 id="education-heading" class="section-heading reveal">Where I've studied.</h2>
             <div class="flex flex-col">
-                <div class="edu-item flex gap-6 py-8 border-b border-slate-800/40 items-start">
-                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.3)] shrink-0 mt-1.5" aria-hidden="true"></div>
-                    <div>
-                        <h3 class="font-sans text-xl font-semibold text-slate-100 mb-1">Bachelor of Science in Computer Science</h3>
-                        <p class="text-base text-slate-400 mb-1">Paragon International University — Phnom Penh</p>
-                        <p class="font-mono text-sm text-rose-400 font-medium">Expected Graduation: 2028</p>
+                <div class="edu-item flex gap-6 py-7 border-b border-slate-800/60 items-start">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 mt-2.5" aria-hidden="true"></div>
+                    <div class="flex-1 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-6">
+                        <div>
+                            <h3 class="font-sans text-lg font-semibold text-slate-100 mb-1">Bachelor of Science in Computer Science</h3>
+                            <p class="text-base text-slate-400">Paragon International University — Phnom Penh</p>
+                        </div>
+                        <p class="font-mono text-sm text-slate-400 shrink-0">Expected 2028</p>
                     </div>
                 </div>
-                <div class="edu-item flex gap-6 py-8 border-b border-slate-800/40 items-start">
-                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.3)] shrink-0 mt-1.5" aria-hidden="true"></div>
-                    <div>
-                        <h3 class="font-sans text-xl font-semibold text-slate-100 mb-1">General English Program (GEP 12)</h3>
+                <div class="edu-item flex gap-6 py-7 border-b border-slate-800/60 items-start">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 mt-2.5" aria-hidden="true"></div>
+                    <div class="flex-1">
+                        <h3 class="font-sans text-lg font-semibold text-slate-100 mb-1">General English Program (GEP 12)</h3>
                         <p class="text-base text-slate-400">Australian Centre for Education (ACE) — Phnom Penh</p>
                     </div>
                 </div>
-                <div class="edu-item flex gap-6 py-8 items-start">
-                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.3)] shrink-0 mt-1.5" aria-hidden="true"></div>
-                    <div>
-                        <h3 class="font-sans text-xl font-semibold text-slate-100 mb-1">High School Baccalaureate (Science)</h3>
-                        <p class="text-base text-slate-400">Preah Sisowath High School — Phnom Penh</p>
+                <div class="edu-item flex gap-6 py-7 items-start">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 mt-2.5" aria-hidden="true"></div>
+                    <div class="flex-1 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-6">
+                        <div>
+                            <h3 class="font-sans text-lg font-semibold text-slate-100 mb-1">High School Baccalaureate (Science)</h3>
+                            <p class="text-base text-slate-400">Preah Sisowath High School — Phnom Penh</p>
+                        </div>
+                        <p class="font-mono text-sm text-slate-400 shrink-0">2023</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!--─── Contact / Footer ─────────────────────────────────────── -->
-
-    <section id="contact" class="min-h-[50dvh] w-full flex items-center justify-center px-6 md:px-12 lg:px-16 py-20 bg-[#0c0a08]">
+    <section id="contact" aria-labelledby="contact-heading" class="section">
         <div class="w-full max-w-5xl mx-auto">
-            <p class="section-label font-mono text-sm font-medium text-orange-400 tracking-[0.15em] uppercase mb-3 flex items-center gap-3 reveal">05 — Contact</p>
-            <h2 class="font-sans text-[clamp(28px,5vw,48px)] font-bold text-slate-100 tracking-tight leading-tight mb-8 reveal">
-                Let's build<br><span class="text-slate-600">something <span class="gradient-text">GREAT</span> together.</span>
-            </h2>
-            <div class="flex flex-wrap gap-4 mb-16 reveal">
-                <a href="mailto:henghengc07@gmail.com" class="inline-flex items-center gap-2 font-mono text-base text-orange-400 no-underline px-6 py-3 border border-orange-500/20 rounded-lg hover:bg-orange-500/8 hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-200">
+            <p class="section-label reveal">06 — Contact</p>
+            <h2 id="contact-heading" class="section-heading !mb-5 reveal">Let's work together.</h2>
+            <p class="text-lg font-light text-slate-400 max-w-xl leading-relaxed mb-10 reveal">Have a role, a project or a question in mind? My inbox is open — I'll get back to you.</p>
+            <div class="flex flex-wrap gap-3 mb-20 reveal">
+                <a href="mailto:henghengc07@gmail.com" class="inline-flex items-center gap-2 font-mono text-sm font-medium text-slate-950 bg-emerald-400 no-underline px-5 py-3 rounded-lg hover:bg-emerald-300 transition-colors duration-200">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     henghengc07@gmail.com
                 </a>
-                <a href="https://www.linkedin.com/in/heng-h-chhim-6528b2255/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-base text-orange-400 no-underline px-6 py-3 border border-orange-500/20 rounded-lg hover:bg-orange-500/8 hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-200">
+                <a href="https://www.linkedin.com/in/heng-h-chhim-6528b2255/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-sm text-slate-200 no-underline px-5 py-3 border border-slate-700 rounded-lg hover:border-slate-500 hover:text-white transition-colors duration-200">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                     LinkedIn
                 </a>
             </div>
-            
-            <footer class="flex flex-col items-center gap-4 border-t border-slate-800/40 pt-8 text-center">
-                <div class="love-pill">
-                    <span class="love-pill__label font-mono text-[9px] uppercase tracking-[0.12em] whitespace-nowrap">Built with ❤️</span>
-                </div>
-                <p class="font-mono text-sm text-slate-700">&copy; <script>document.write(new Date().getFullYear())</script> Chhim Heng Heng. All rights reserved.</p>
-             
+            <footer class="border-t border-slate-800/60 pt-8 text-center">
+                <p class="font-mono text-xs text-slate-600">&copy; <span id="footer-year">2026</span> Chhim Heng Heng</p>
             </footer>
         </div>
     </section>
-
 </main>
 
-<!-- Animations -->
+<button id="back-to-top" type="button" class="fixed bottom-5 right-5 md:bottom-7 md:right-7 w-11 h-11 rounded-full bg-slate-900/80 border border-slate-700 backdrop-blur text-white flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-300 z-50" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<script src="js/data.js"></script>
 <script src="js/animations.js"></script>
 <script>initAnimations();</script>
 
