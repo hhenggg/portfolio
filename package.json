@@ -1,0 +1,10 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static portfolio site. No dependencies, no build step.",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs"
+  }
+}

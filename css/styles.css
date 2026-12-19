@@ -1,7 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
-
 /* ─── Only styles Tailwind can't handle ─────────────────────────────── */
+/* (Google Fonts are loaded with <link> tags in index.html) */
 :root {
+    --accent: #34d399;
+    --accent-rgb: 52, 211, 153;
+    --card-bg: rgba(15, 23, 42, 0.30);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --brand-emerald-400: #34d399;
     --brand-emerald-500: #10b981;
     --surface-nav-rgb: 5, 10, 20;
@@ -114,6 +117,9 @@ body {
     height: 1px;
     background: linear-gradient(to right, currentColor, transparent);
     opacity: 0.35;
+    /* animated by GSAP via --rule (0 -> 1); defaults to fully drawn without JS */
+    transform: scaleX(var(--rule, 1));
+    transform-origin: left center;
 }
 
 .section-heading {
@@ -123,7 +129,9 @@ body {
     letter-spacing: -0.02em;
     color: #f1f5f9;
     margin-bottom: 48px;
+    text-wrap: balance;
 }
+.hero-subtitle { text-wrap: balance; }
 
 /* Scroll indicator */
 @keyframes scrollPulse {
@@ -134,9 +142,85 @@ body {
     animation: scrollPulse 2s ease-in-out infinite;
 }
 
-/* GSAP reveal states */
-.reveal { opacity: 0; transform: translateY(30px); }
-.reveal-left { opacity: 0; transform: translateX(-30px); }
+/* ---- JS-gated initial states (no JS / reduced motion => visible) ---- */
+.js .reveal { opacity: 0; }
+.js .hero-item { opacity: 0; }
+.js .hero-word { transform: translateY(110%); }
+
+/* ---- Hero headline word masks (padding keeps 'g' descenders from clipping) ---- */
+.hero-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.hero-word { display: inline-block; will-change: transform; }
+
+/* ---- Hero interactive background ---- */
+.hero-lit {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 .5H56M.5 0V56' stroke='%2334d399' stroke-opacity='.22'/%3E%3Cg fill='%2334d399' fill-opacity='.75'%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='56' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='56' r='1.6'/%3E%3Ccircle cx='56' cy='56' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+    background-position: center center;           /* identical to .hero-grid so lines coincide */
+    -webkit-mask-image: radial-gradient(circle 240px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,.4) 50%, transparent 100%);
+    mask-image: radial-gradient(circle 240px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,.4) 50%, transparent 100%);
+}
+.hero-lit.is-on { opacity: 1; }
+
+.hero-spot {
+    display: none;
+    position: absolute; left: 0; top: 0;
+    width: 760px; height: 760px; border-radius: 9999px;
+    pointer-events: none; opacity: 0; will-change: transform;
+    background: radial-gradient(closest-side, rgba(52,211,153,.13), rgba(52,211,153,.05) 50%, transparent 100%);
+}
+.js .hero-spot { display: block; }
+@media (max-width: 640px) { .hero-spot { width: 520px; height: 520px; } }
+
+/* ---- Card glow + border ring ---- */
+.glow-card { position: relative; isolation: isolate; }   /* z:-1 glow sits above the card bg, below content */
+.card-glow {
+    --px: 50%; --py: 50%;
+    position: absolute; inset: 0; z-index: -1;
+    border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(420px circle at var(--px) var(--py), rgba(52,211,153,.08), transparent 65%);
+}
+.card-glow::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: radial-gradient(260px circle at var(--px) var(--py), rgba(52,211,153,.55), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+@media (hover: hover) and (pointer: fine) { .glow-card:hover .card-glow { opacity: 1; } }
+.glow-card:focus-within .card-glow { opacity: 1; }
+.project-card { will-change: transform; }
+
+/* ---- Chips / bullets / misc ---- */
+.chip { transition: border-color .2s, color .2s, background-color .2s; }
+@media (hover: hover) { .chip:hover { border-color: rgba(52,211,153,.4); color: #fff; background-color: rgba(52,211,153,.08); } }
+.exp-bullet strong, .project-bullet strong { color: #f1f5f9; font-weight: 500; }
+.magnetic { will-change: transform; }
+
+/* ---- About facts: one line per row from sm up ---- */
+.about-facts dl > div { padding-top: 0.8rem; padding-bottom: 0.8rem; align-items: baseline; }
+@media (min-width: 640px) { .about-facts dd { white-space: nowrap; } }
+
+/* ---- Skill + project cards: calmer reading rhythm ---- */
+.card-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+.skill-item::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 9999px;
+    background: rgba(52,211,153,.7);
+    flex-shrink: 0;
+    margin-top: 0.55em;
+}
 
 #back-to-top.visible {
     opacity: 1;
@@ -164,7 +248,11 @@ body {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-    .reveal, .reveal-left { opacity: 1 !important; transform: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    /* no transform reset on .hero-item: .scroll-indicator is centred with Tailwind's -translate-x-1/2 */
+    .hero-item { opacity: 1 !important; }
+    .hero-word { transform: none !important; }
+    .hero-spot, .hero-lit { display: none !important; }
+    .card-glow, .magnetic, .project-card, .hero-word { will-change: auto; }
     .scroll-line { animation: none; opacity: 0.5; }
-    .hero-greeting, .hero-name, .hero-role, .hero-subtitle, .hero-link, .hero-now, .scroll-indicator { opacity: 1 !important; }
 }
